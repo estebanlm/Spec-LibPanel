@@ -246,6 +246,15 @@ SpPanelWindowPresenter >> isClosed [
 ]
 
 { #category : 'testing' }
+SpPanelWindowPresenter >> isDisplayed [
+	"Terminate window visibility lookup here: my nearWindow is myself."
+
+	^ self adapter
+		ifNotNil: [ :anAdapter | anAdapter isDisplayed ]
+		ifNil: [ false ]
+]
+
+{ #category : 'testing' }
 SpPanelWindowPresenter >> isMaximized [
 	"Answer if window is maximized"
 

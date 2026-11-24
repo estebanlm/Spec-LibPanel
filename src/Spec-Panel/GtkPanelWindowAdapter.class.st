@@ -332,6 +332,12 @@ GtkPanelWindowAdapter >> isBottomVisible [
 ]
 
 { #category : 'testing' }
+GtkPanelWindowAdapter >> isDisplayed [
+
+	^ (self widgetDo: [ :aWidget | aWidget isVisible ]) == true
+]
+
+{ #category : 'testing' }
 GtkPanelWindowAdapter >> isEndVisible [
 
 	^ self isAreaVisible: SpPanelArea end
