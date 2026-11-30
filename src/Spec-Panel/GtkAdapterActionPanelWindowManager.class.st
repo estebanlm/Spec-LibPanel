@@ -19,11 +19,12 @@ GtkAdapterActionPanelWindowManager >> installContextMenuOn: panelWindow [
 GtkAdapterActionPanelWindowManager >> installHamburgerMenuOn: panelWindow [
 	| menu |
 	
-	menu := GtkMenuButton new
+	(menu := GtkMenuButton new)
 		iconName: 'open-menu-symbolic';
 		menuModel: self buildMenuModel;
-		createPopupFunc: [ self updateActions ];
-		yourself.
-		
+		createPopupFunc: [
+            self updateActions.
+            self buildMenuModel ifNotNil: [ :aModel | menu menuModel: aModel ] ].
+	
 	panelWindow titlebar packEnd: menu
 ]
