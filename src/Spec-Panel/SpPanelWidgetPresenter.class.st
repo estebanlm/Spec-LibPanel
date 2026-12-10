@@ -1,3 +1,24 @@
+"
+I represent a single dockable panel widget: a piece of UI that lives inside a panel window (workbench) next to other widgets, instead of owning a window of its own. SpPanelWidgetPresenter exists so that ordinary Spec presenters can be composed into a dockable layout — it wraps the content presenter, remembers where it is docked, and keeps the state the workbench needs to manage it safely.
+
+My responsibility is to host the content presenter and to mediate between it and the panel infrastructure. The content becomes the wrapped presenter and is asked to adapt to panel hosting through initializePanelWidget:; window-level operations (closing, maximizing, raising, busy and attention hints) are forwarded to the panel widget adapter and only have effect while the widget is visible.
+
+Three pieces of observable state drive the interesting behaviour. panelPosition is an SpPanelPosition — an SpPanelArea (start, end, top, bottom or center) plus a row and column — describing where in the workbench the widget is docked. modified is the dirty flag shown by the workbench, and pinned marks a widget that must stay: a pinned panel ignores close requests. Because closing a modified widget must not silently discard work, the exchange is announced instead: a pending close raises a save announcement (see whenSaveDo:), which a save delegate can take over and mark successful for the close to proceed; discarding is announced separately (whenDiscardDo:).
+
+Panel widgets are normally created by the workbench rather than by hand:
+
+```smalltalk
+| window |
+window := SpPanelWindowPresenter newApplication: anApplication open.
+window
+	addPresenter: (SpLabelPresenter new
+		label: 'Hello';
+		yourself)
+	at: SpPanelArea center.
+```
+
+Any presenter with an owner can also convert itself with SpAbstractPresenter>>asPanelWidget. Pulsar builds its browsers this way: PulsarBaseBrowser docks editor presenters as panel widgets, and PulsarEditor uses the save announcement to save a dirty editor when the user closes it. DockWorkspacePresenterTest shows further usage.
+"
 Class {
 	#name : 'SpPanelWidgetPresenter',
 	#superclass : 'SpWindowPresenter',
