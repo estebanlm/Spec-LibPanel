@@ -213,6 +213,12 @@ GtkPanelWidgetAdapter >> forceClose [
 	self performClose: #forceClose
 ]
 
+{ #category : 'testing' }
+GtkPanelWidgetAdapter >> isContentPresented [
+
+	^ self innerWidgetDo: [ :w | w isMapped ]
+]
+
 { #category : 'accessing' }
 GtkPanelWidgetAdapter >> markBusy [
 
