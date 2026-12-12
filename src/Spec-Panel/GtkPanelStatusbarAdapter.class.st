@@ -77,5 +77,7 @@ GtkPanelStatusbarAdapter >> panelWidget [
 GtkPanelStatusbarAdapter >> remove: aPresenter [
 
 	aPresenter ifNil: [ ^ self ].
+	aPresenter hasAdapter ifFalse: [ ^ self ].
+
 	self widgetDo: [ :w | w remove: aPresenter adapter widget ]
 ]
